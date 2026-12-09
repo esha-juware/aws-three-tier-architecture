@@ -1,2 +1,46 @@
 # aws-three-tier-architecture
 Highly available three-tier web app on AWS (VPC, ALB, EC2 Auto Scaling, Aurora MySQL), built via the console
+## Step 1: Setup
+
+### IAM Role
+I created an IAM role named `ec2-three-tier-access` for the EC2 instances.
+It lets them download code from S3 and connect through Session Manager (no SSH keys).
+
+Policies attached:
+- AmazonS3ReadOnlyAccess
+- AmazonSSMReadOnlyAccess
+- AmazonSSMManagedInstanceCore
+
+![IAM role](docs/screenshots/01-iam-role.png)
+
+### S3 Bucket
+I created an S3 bucket in `us-east-1` to store the app code and nginx config.
+- Block all public access: ON
+- Versioning: Disabled
+- Encryption: SSE-S3
+
+![S3 bucket](docs/screenshots/02-s3-bucket.png)
+
+## Step 2: Network
+
+### VPC
+I created a custom VPC named `three-tier-vpc` with CIDR `10.0.0.0/16`.
+
+![VPC](docs/screenshots/03-vpc.png)
+
+### Subnets
+I created 6 subnets across 2 Availability Zones, 3 in each:
+
+| Subnet | Tier | AZ | CIDR |
+|---|---|---|---|
+| Public-Web-Subnet-AZ1 | Web | us-east-1a | 10.0.0.0/24 |
+| Public-Web-Subnet-AZ2 | Web | us-east-1b | 10.0.2.0/24 |
+| Private-App-Subnet-AZ1 | App | us-east-1a | 10.0.4.0/24 |
+| Private-App-Subnet-AZ2 | App | us-east-1b | 10.0.6.0/24 |
+| Private-DB-Subnet-AZ1 | Database | us-east-1a | 10.0.8.0/24 |
+| Private-DB-Subnet-AZ2 | Database | us-east-1b | 10.0.10.0/24 |
+
+The web subnets are public. The app and database subnets are private.
+I enabled auto-assign public IP on the 2 public subnets only.
+
+![Subnets](docs/screenshots/04-subnets.png)
