@@ -44,3 +44,9 @@ The web subnets are public. The app and database subnets are private.
 I enabled auto-assign public IP on the 2 public subnets only.
 
 ![Subnets](docs/screenshots/04-subnets.png)
+
+### Internet Gateway
+I created an Internet Gateway `three-tier-igw` and attached it to `three-tier-vpc`.
+It gives the public subnets a path to the internet.
+
+![Internet Gateway](docs/screenshots/05-igw.png)
