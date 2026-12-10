@@ -1,6 +1,6 @@
 # aws-three-tier-architecture
 Highly available three-tier web app on AWS (VPC, ALB, EC2 Auto Scaling, Aurora MySQL), built via the console
-## Step 1: Setup
+## Setup
 
 ### IAM Role
 I created an IAM role named `ec2-three-tier-access` for the EC2 instances.
@@ -21,7 +21,7 @@ I created an S3 bucket in `us-east-1` to store the app code and nginx config.
 
 ![S3 bucket](docs/screenshots/02-s3-bucket.png)
 
-## Step 2: Network
+## Network
 
 ### VPC
 I created a custom VPC named `three-tier-vpc` with CIDR `10.0.0.0/16`.
