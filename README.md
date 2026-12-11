@@ -61,11 +61,13 @@ Sends internet traffic to the Internet Gateway. Linked to both public subnets.
 ![Public-RT routes](docs/screenshots/07-public-rt-routes.png)
 ![Public-RT subnets](docs/screenshots/07-public-rt-associations.png)
 
+
 #### Private-RT-AZ1
 Linked to `Private-App-Subnet-AZ1`. Sends internet traffic to `nat-gw-az1`.
 
 ![Private-RT-AZ1 subnets](docs/screenshots/07-private-rt-az1-associations.png)
 ![Private-RT-AZ1 routes](docs/screenshots/07-private-rt-az1-routes.png)
+
 
 #### Private-RT-AZ2
 Linked to `Private-App-Subnet-AZ2`. Sends internet traffic to `nat-gw-az2`.
@@ -94,3 +96,10 @@ Each tier only accepts traffic from the tier in front of it.
 | DB-sg | MySQL 3306 | Privateinstances-sg |
 
 ![Security groups](docs/screenshots/09-security-groups.png)
+
+## Step 4: Database
+
+### DB Subnet Group
+`three-tier-subnet-group` contains the 2 private DB subnets (one per AZ) where Aurora will run.
+
+![DB subnet group](docs/screenshots/11-db-subnet-group.png)
