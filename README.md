@@ -22,7 +22,6 @@ I created an S3 bucket in `us-east-1` to store the app code and nginx config.
 ![S3 bucket](docs/screenshots/02-s3-bucket.png)
 
 ## Network
-![Internet Gateway](docs/screenshots/05-igw.png)
 
 ### VPC
 I created a custom VPC named `three-tier-vpc` with CIDR `10.0.0.0/16`.
@@ -45,6 +44,11 @@ The web subnets are public. The app and database subnets are private.
 I enabled auto-assign public IP on the 2 public subnets only.
 
 ![Subnets](docs/screenshots/04-subnets.png)
+
+### Internet Gateway
+`three-tier-igw` is attached to `three-tier-vpc` and gives the public subnets internet access.
+
+![Internet Gateway](docs/screenshots/05-igw.png)
 
 ### NAT Gateways
 One NAT gateway per AZ, in the public subnets, so private instances can reach the internet without being exposed.
