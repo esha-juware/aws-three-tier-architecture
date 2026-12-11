@@ -22,6 +22,7 @@ I created an S3 bucket in `us-east-1` to store the app code and nginx config.
 ![S3 bucket](docs/screenshots/02-s3-bucket.png)
 
 ## Network
+![Internet Gateway](docs/screenshots/05-igw.png)
 
 ### VPC
 I created a custom VPC named `three-tier-vpc` with CIDR `10.0.0.0/16`.
@@ -75,4 +76,7 @@ Linked to `Private-App-Subnet-AZ2`. Sends internet traffic to `nat-gw-az2`.
 The 2 database subnets use the main route table (local only), so they have no internet access.
 It gives the public subnets a path to the internet.
 
-![Internet Gateway](docs/screenshots/05-igw.png)
+### Network Overview
+The VPC resource map shows the full network: 6 subnets across 2 AZs, 4 route tables, the Internet Gateway and 2 NAT gateways.
+
+![VPC resource map](docs/screenshots/08-resource-map.png)
