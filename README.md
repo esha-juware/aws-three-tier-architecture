@@ -45,6 +45,15 @@ I enabled auto-assign public IP on the 2 public subnets only.
 
 ![Subnets](docs/screenshots/04-subnets.png)
 
+### NAT Gateways
+One NAT gateway per AZ, in the public subnets, so private instances can reach the internet without being exposed.
+- `nat-gw-az1` in `Public-Web-Subnet-AZ1`
+- `nat-gw-az2` in `Public-Web-Subnet-AZ2`
+
+![NAT gateways](docs/screenshots/06-nat-gateways.png)
+
+
+
 ### Internet Gateway
 I created an Internet Gateway `three-tier-igw` and attached it to `three-tier-vpc`.
 It gives the public subnets a path to the internet.
