@@ -53,19 +53,26 @@ One NAT gateway per AZ, in the public subnets, so private instances can reach th
 ![NAT gateways](docs/screenshots/06-nat-gateways.png)
 
 ### Route Tables
-- `Public-RT`: sends `0.0.0.0/0` to the Internet Gateway, linked to both public subnets
-- `Private-RT-AZ1` and `Private-RT-AZ2`: one per AZ, linked to the private app subnets, each sending `0.0.0.0/0` to the NAT gateway in its own AZ
-- The 2 database subnets use the main route table (local only, no internet access)
 
-![Public route table routes](docs/screenshots/07-public-rt-routes.png)
-![Public route table subnets](docs/screenshots/07-public-rt-associations.png)
-![Private route table AZ1 subnets](docs/screenshots/07-private-rt-az1-associations.png)
-![Private route table AZ1 routes](docs/screenshots/07-private-rt-az1-routes.png)
-![Private route table AZ2 subnets](docs/screenshots/07-private-rt-az2-associations.png)
-![Private route table AZ2 routes](docs/screenshots/07-private-rt-az2-routes.png)
+#### Public-RT
+Sends internet traffic to the Internet Gateway. Linked to both public subnets.
 
-### Internet Gateway
-I created an Internet Gateway `three-tier-igw` and attached it to `three-tier-vpc`.
+![Public-RT routes](docs/screenshots/07-public-rt-routes.png)
+![Public-RT subnets](docs/screenshots/07-public-rt-associations.png)
+
+#### Private-RT-AZ1
+Linked to `Private-App-Subnet-AZ1`. Sends internet traffic to `nat-gw-az1`.
+
+![Private-RT-AZ1 subnets](docs/screenshots/07-private-rt-az1-associations.png)
+![Private-RT-AZ1 routes](docs/screenshots/07-private-rt-az1-routes.png)
+
+#### Private-RT-AZ2
+Linked to `Private-App-Subnet-AZ2`. Sends internet traffic to `nat-gw-az2`.
+
+![Private-RT-AZ2 subnets](docs/screenshots/07-private-rt-az2-associations.png)
+![Private-RT-AZ2 routes](docs/screenshots/07-private-rt-az2-routes.png)
+
+The 2 database subnets use the main route table (local only), so they have no internet access.
 It gives the public subnets a path to the internet.
 
 ![Internet Gateway](docs/screenshots/05-igw.png)
