@@ -80,3 +80,17 @@ It gives the public subnets a path to the internet.
 The VPC resource map shows the full network: 6 subnets across 2 AZs, 4 route tables, the Internet Gateway and 2 NAT gateways.
 
 ![VPC resource map](docs/screenshots/08-resource-map.png)
+
+## Step 3: Security Groups
+
+Each tier only accepts traffic from the tier in front of it.
+
+| Security group | Allows | From |
+|---|---|---|
+| internetfacing-lb-sg | HTTP 80 | Anywhere |
+| WebTier-sg | HTTP 80 | internetfacing-lb-sg |
+| internal-lb-sg | HTTP 80 | WebTier-sg |
+| Privateinstances-sg | TCP 4000 | internal-lb-sg |
+| DB-sg | MySQL 3306 | Privateinstances-sg |
+
+![Security groups](docs/screenshots/09-security-groups.png)
