@@ -19,7 +19,7 @@ I created an S3 bucket in `us-east-1` to store the app code and nginx config.
 - Versioning: Disabled
 - Encryption: SSE-S3
 
-![S3 bucket](docs/screenshots/02-s3-bucket.png)
+![S3 bucket](docs/screenshots/02-s3-bucket-with-code.png)
 
 ## Network
 
