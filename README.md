@@ -156,7 +156,7 @@ The app runs with `pm2`. `/health` and `/transaction` both respond, and `/transa
 ### Internal Load Balancer
 `App-Tier-Internal-lb` is an internal load balancer in the 2 private app subnets. It sends traffic to `AppTierTargetGroup` on port 4000.
 
-![Internal load balancer](docs/screenshots/18-internal-lb.png)
+![Internal load balancer](docs/screenshots/18-internal-lb%20%281%29.png)
 
 ### Launch Template
 `AppTier-LT` launches `t3.micro` instances from `AppTierImage`, with the `Privateinstances-sg` security group and the `ec2-three-tier-access` role.
